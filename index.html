@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ezikami — Art Director & VFX Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181D;
+    --bone:#EDEAE2;
+    --teal:#3E5C58;
+    --rust:#C9784A;
+    --mid:#8A8780;
+    --line: rgba(237,234,226,0.12);
+    --display: 'Space Grotesk', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--display);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== Layout helpers ===== */
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    backdrop-filter:blur(12px);
+    background:rgba(22,24,29,0.7);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0;
+  }
+
+  .logo{
+    font-weight:700;
+    font-size:1.15rem;
+    letter-spacing:0.04em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .logo .mark{
+    width:10px;height:10px;
+    background:var(--rust);
+    display:inline-block;
+    transform:rotate(45deg);
+  }
+
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--mid);
+  }
+
+  .nav-links a{
+    transition:color 0.25s;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--bone);}
+
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:1px;
+    background:var(--rust);
+    transition:width 0.25s;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  @media (max-width:720px){
+    .nav-links{display:none;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding-top:120px;
+    padding-bottom:80px;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:40px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .eyebrow::before{
+    content:'';
+    width:40px;height:1px;
+    background:var(--teal);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-size:clamp(3rem, 11vw, 8.5rem);
+    font-weight:700;
+    line-height:0.95;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+  }
+
+  .hero h1 .layer{
+    display:block;
+    position:relative;
+    transition:transform 0.6s cubic-bezier(.16,1,.3,1), color 0.6s;
+  }
+
+  .hero h1 .layer:nth-child(1){color:var(--bone);}
+  .hero h1 .layer:nth-child(2){color:transparent; -webkit-text-stroke:1px var(--mid); margin-left: 8vw;}
+
+  .hero:hover h1 .layer:nth-child(1){transform:translate(-10px,-6px);}
+  .hero:hover h1 .layer:nth-child(2){transform:translate(10px,6px); -webkit-text-stroke:1px var(--rust);}
+
+  .hero-sub{
+    max-width:480px;
+    color:var(--mid);
+    font-size:1rem;
+    margin-top:32px;
+  }
+
+  .hero-meta{
+    margin-top:48px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:48px;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--mid);
+  }
+
+  .hero-meta strong{
+    display:block;
+    color:var(--bone);
+    font-family:var(--display);
+    text-transform:none;
+    font-size:1rem;
+    letter-spacing:0;
+    margin-top:6px;
+    font-weight:500;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:40px;
+    right:32px;
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--mid);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    writing-mode:vertical-rl;
+  }
+  .scroll-cue::after{
+    content:'';
+    width:1px;height:60px;
+    background:linear-gradient(var(--mid), transparent);
+  }
+
+  @media (max-width:720px){
+    .scroll-cue{display:none;}
+  }
+
+  /* ===== Section heads ===== */
+  .section{
+    padding:120px 0;
+    border-top:1px solid var(--line);
+  }
+
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+    margin-bottom:64px;
+  }
+
+  .section-head h2{
+    font-size:clamp(2.2rem, 6vw, 4rem);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+  }
+
+  .section-tag{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--mid);
+    max-width:320px;
+    text-align:right;
+  }
+
+  @media (max-width:720px){
+    .section-tag{text-align:left;}
+    .section{padding:80px 0;}
+  }
+
+  /* ===== Work grid ===== */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2px;
+    border:1px solid var(--line);
+  }
+
+  @media (max-width:880px){
+    .work-grid{grid-template-columns:1fr;}
+  }
+
+  .work-card{
+    position:relative;
+    border:1px solid var(--line);
+    aspect-ratio:4/3;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    cursor:pointer;
+    background:#1d2027;
+  }
+
+  .work-card img, .work-card video{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:saturate(0.85) contrast(1.02);
+    transition:transform 0.8s cubic-bezier(.16,1,.3,1), filter 0.6s;
+  }
+
+  .work-card:hover img, .work-card:hover video{
+    transform:scale(1.06);
+    filter:saturate(1.1) contrast(1.05);
+  }
+
+  .work-card .placeholder-art{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--mid);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:
+      repeating-linear-gradient(135deg, rgba(237,234,226,0.04) 0px, rgba(237,234,226,0.04) 1px, transparent 1px, transparent 22px),
+      linear-gradient(160deg, #1d2027, #14161b);
+    transition:transform 0.8s cubic-bezier(.16,1,.3,1);
+  }
+
+  .work-card:hover .placeholder-art{transform:scale(1.06);}
+
+  .work-overlay{
+    position:relative;
+    z-index:2;
+    padding:24px;
+    background:linear-gradient(to top, rgba(22,24,29,0.92) 10%, transparent 100%);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:16px;
+  }
+
+  .work-overlay h3{
+    font-size:1.3rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+
+  .work-overlay .work-role{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-top:6px;
+  }
+
+  .work-stamp{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    color:var(--mid);
+    text-align:right;
+    line-height:1.6;
+    flex-shrink:0;
+  }
+
+  .work-stamp span{display:block;}
+  .work-stamp .yr{color:var(--rust);}
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:80px;
+    align-items:start;
+  }
+
+  @media (max-width:880px){
+    .about-grid{grid-template-columns:1fr; gap:48px;}
+  }
+
+  .about-grid p{
+    font-size:1.15rem;
+    color:var(--bone);
+    margin-bottom:24px;
+    max-width:560px;
+  }
+
+  .about-grid p.lead{
+    font-size:1.5rem;
+    font-weight:500;
+    color:var(--bone);
+  }
+
+  .skills-list{
+    font-family:var(--mono);
+    font-size:0.85rem;
+  }
+
+  .skills-list .group{
+    border-top:1px solid var(--line);
+    padding:20px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .skills-list .group:last-child{border-bottom:1px solid var(--line);}
+
+  .skills-list .label{
+    color:var(--mid);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:0.72rem;
+    flex-shrink:0;
+    padding-top:2px;
+  }
+
+  .skills-list .items{
+    color:var(--bone);
+    text-align:right;
+    flex:1;
+  }
+
+  /* ===== Reel / Featured strip ===== */
+  .reel{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:28px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+  }
+
+  .reel-track{
+    display:inline-flex;
+    gap:64px;
+    animation:scroll-left 32s linear infinite;
+    font-family:var(--mono);
+    font-size:1rem;
+    text-transform:uppercase;
+    letter-spacing:0.15em;
+    color:var(--mid);
+    align-items:center;
+  }
+
+  .reel-track span.accent{color:var(--rust);}
+  .reel-track span.accent2{color:var(--teal);}
+
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reel-track{animation:none;}
+  }
+
+  /* ===== Contact ===== */
+  .contact-section{
+    text-align:left;
+  }
+
+  .contact-section h2{
+    font-size:clamp(2.4rem, 9vw, 6rem);
+    font-weight:700;
+    text-transform:uppercase;
+    line-height:1.05;
+    max-width:900px;
+  }
+
+  .contact-section .accent-word{color:var(--rust);}
+
+  .contact-links{
+    margin-top:56px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+
+  .contact-link{
+    border:1px solid var(--line);
+    padding:18px 28px;
+    font-family:var(--mono);
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    transition:border-color 0.25s, color 0.25s, transform 0.25s;
+  }
+
+  .contact-link:hover, .contact-link:focus-visible{
+    border-color:var(--rust);
+    color:var(--rust);
+    transform:translateY(-3px);
+  }
+
+  .contact-link .arrow{transition:transform 0.25s;}
+  .contact-link:hover .arrow{transform:translate(4px,-4px);}
+
+  /* ===== Footer ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--mid);
+  }
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a class="logo" href="#top"><span class="mark"></span>EZIKAMI</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="eyebrow">Jaipur, India — Available for projects</div>
+      <h1>
+        <span class="layer">Abhigyan</span>
+        <span class="layer">Prakash</span>
+      </h1>
+      <p class="hero-sub">
+        Working under the alias <strong style="color:var(--bone)">Ezikami</strong> — art director and VFX artist
+        building visual worlds through compositing, design, and motion.
+        Every project is a stack of layers waiting to be merged.
+      </p>
+      <div class="hero-meta">
+        <div>Role<strong>Art Direction / VFX</strong></div>
+        <div>Based in<strong>Jaipur, Rajasthan</strong></div>
+        <div>Tools<strong>Nuke · After Effects · Photoshop</strong></div>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll to view work</div>
+  </section>
+
+  <!-- REEL STRIP -->
+  <div class="reel">
+    <div class="reel-track">
+      <span>Art Direction</span>
+      <span class="accent">—</span>
+      <span>Compositing</span>
+      <span class="accent2">—</span>
+      <span>Motion Graphics</span>
+      <span class="accent">—</span>
+      <span>Visual Effects</span>
+      <span class="accent2">—</span>
+      <span>Concept Design</span>
+      <span class="accent">—</span>
+      <span>Art Direction</span>
+      <span class="accent">—</span>
+      <span>Compositing</span>
+      <span class="accent2">—</span>
+      <span>Motion Graphics</span>
+      <span class="accent">—</span>
+      <span>Visual Effects</span>
+      <span class="accent2">—</span>
+      <span>Concept Design</span>
+      <span class="accent">—</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="section wrap" id="work">
+    <div class="section-head reveal">
+      <h2>Selected<br>Work</h2>
+      <div class="section-tag">A running stack of projects — composited, graded, and assembled frame by frame. Replace each tile with your own stills, reels, or embeds.</div>
+    </div>
+
+    <div class="work-grid reveal">
+
+      <div class="work-card" tabindex="0">
+        <div class="placeholder-art">Project Still 01</div>
+        <div class="work-overlay">
+          <div>
+            <h3>Project Title One</h3>
+            <div class="work-role">Compositing / VFX</div>
+          </div>
+          <div class="work-stamp">
+            <span class="yr">2025</span>
+            <span>Client Name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" tabindex="0">
+        <div class="placeholder-art">Project Still 02</div>
+        <div class="work-overlay">
+          <div>
+            <h3>Project Title Two</h3>
+            <div class="work-role">Art Direction</div>
+          </div>
+          <div class="work-stamp">
+            <span class="yr">2025</span>
+            <span>Client Name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" tabindex="0">
+        <div class="placeholder-art">Project Still 03</div>
+        <div class="work-overlay">
+          <div>
+            <h3>Project Title Three</h3>
+            <div class="work-role">Motion / Design</div>
+          </div>
+          <div class="work-stamp">
+            <span class="yr">2024</span>
+            <span>Client Name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" tabindex="0">
+        <div class="placeholder-art">Project Still 04</div>
+        <div class="work-overlay">
+          <div>
+            <h3>Project Title Four</h3>
+            <div class="work-role">VFX / Concept</div>
+          </div>
+          <div class="work-stamp">
+            <span class="yr">2024</span>
+            <span>Client Name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" tabindex="0">
+        <div class="placeholder-art">Project Still 05</div>
+        <div class="work-overlay">
+          <div>
+            <h3>Project Title Five</h3>
+            <div class="work-role">Compositing</div>
+          </div>
+          <div class="work-stamp">
+            <span class="yr">2024</span>
+            <span>Client Name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" tabindex="0">
+        <div class="placeholder-art">Project Still 06</div>
+        <div class="work-overlay">
+          <div>
+            <h3>Project Title Six</h3>
+            <div class="work-role">Art Direction / VFX</div>
+          </div>
+          <div class="work-stamp">
+            <span class="yr">2023</span>
+            <span>Client Name</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section wrap" id="about">
+    <div class="section-head reveal">
+      <h2>About</h2>
+      <div class="section-tag">Background, approach, and the tools behind the work.</div>
+    </div>
+
+    <div class="about-grid reveal">
+      <div>
+        <p class="lead">
+          I'm Abhigyan Prakash, working as Ezikami — an art director and VFX artist based in Jaipur,
+          focused on building striking visual narratives across film, advertising, and digital media.
+        </p>
+        <p>
+          My work sits at the intersection of design and visual effects: shaping the look of a project
+          from early concept through final composite. I care about how light, color, and texture work
+          together to make an image feel real, even when it isn't.
+        </p>
+        <p>
+          Replace this section with your own story — training, studios you've worked with, the kind of
+          projects you want to attract, and what makes your eye different.
+        </p>
+      </div>
+
+      <div class="skills-list">
+        <div class="group">
+          <div class="label">Direction</div>
+          <div class="items">Art Direction, Concept Design, Visual Development, Color Grading</div>
+        </div>
+        <div class="group">
+          <div class="label">VFX</div>
+          <div class="items">Compositing, Rotoscoping, Tracking, CG Integration, Matte Painting</div>
+        </div>
+        <div class="group">
+          <div class="label">Software</div>
+          <div class="items">Nuke, After Effects, Photoshop, DaVinci Resolve, Blender</div>
+        </div>
+        <div class="group">
+          <div class="label">Industries</div>
+          <div class="items">Film, Advertising, Music Video, Branded Content</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section wrap contact-section" id="contact">
+    <div class="reveal">
+      <h2>Let's build the <span class="accent-word">next layer</span> together.</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="https://www.instagram.com/ezikam1/" target="_blank" rel="noopener">
+          Instagram <span class="arrow">↗</span>
+        </a>
+        <a class="contact-link" href="mailto:hello@example.com">
+          Email <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>© 2026 Ezikami — Abhigyan Prakash</div>
+  <div>Jaipur, India</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
